@@ -20,6 +20,10 @@ const app = new App({
 
     app.logger.info('Your Slack bot is running!');
 
+    app.message(';', async({ message, say }) => {
+        await say(`Wow! It's my favourite punctuation mark;;. (Eats your ; )`)
+    });
+
     app.command('/check-punctuation', async ({ command, ack, respond }) => {
         await ack();
 
@@ -30,7 +34,7 @@ const app = new App({
             return;
         }
 
-        var punctuation = ['.', ',', '\'', '\"', '!', '?', ':', ';', '(', ')','…'];
+        var punctuation = ['.', ',', '\'', '\"', '!', '?', ':', ';', '(', ')','…', '‘', '’', '“', '”'];
         var punc_count = 0;
 
         for (var letter of input_text){
